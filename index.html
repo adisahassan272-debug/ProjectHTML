@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e40af;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .student {
+            background: #e8f0ff;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            margin-top: 8px;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Registration</h1>
+        <p>Register your details below</p>
+
+        <form id="registrationForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label for="age">Age</label>
+            <input type="number" id="age"
+                   placeholder="Enter your age" min="1" required>
+
+            <label for="course">Select Course</label>
+            <select id="course" required>
+                <option value="">Choose a course</option>
+                <option>Computer Science</option>
+                <option>Web Development</option>
+                <option>Data Science</option>
+                <option>Graphic Design</option>
+            </select>
+
+            <button type="submit">Register Student</button>
+        </form>
+
+        <h2>Registered Students</h2>
+        <div id="studentList"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const studentList = document.getElementById("studentList");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const age = document.getElementById("age").value;
+            const course = document.getElementById("course").value;
+
+            const student = document.createElement("div");
+            student.className = "student";
+
+            student.innerHTML = `
+                <strong>Name:</strong> ${name}<br>
+                <strong>Email:</strong> ${email}<br>
+                <strong>Age:</strong> ${age}<br>
+                <strong>Course:</strong> ${course}
+            `;
+
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete Student";
+            deleteButton.className = "delete-btn";
+
+            deleteButton.addEventListener("click", function() {
+                student.remove();
+            });
+
+            student.appendChild(deleteButton);
+            studentList.appendChild(student);
+
+            form.reset();
+
+            alert("Student registered successfully!");
+        });
+    </script>
+
+</body>
+</html>
